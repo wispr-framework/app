@@ -1,0 +1,32 @@
+{layout '../Shared/layout.latte'}
+
+{block title}Wispr — reference application{/block}
+
+{block content}
+	<h1>Wispr</h1>
+	<p class="lede">Small kernel, explicit map, no magic at boot. One route, one form,
+	one flash message — the whole stack in one feature folder.</p>
+
+	{if $flash}
+		<p class="flash">{$flash}</p>
+	{/if}
+
+	<form method="post" action="/contact">
+		{$csrfField|noescape}
+
+		<label>
+			Email
+			<input type="email" name="email" required>
+		</label>
+
+		<label>
+			Message
+			<textarea name="message" rows="4" minlength="10" required></textarea>
+		</label>
+
+		<button type="submit">Send</button>
+	</form>
+
+	<p class="note">The POST is refused with <code>E_CSRF</code> unless the token from
+	this form comes back with the cookie.</p>
+{/block}
