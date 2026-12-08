@@ -1,0 +1,29 @@
+{
+    "name": "wispr/app",
+    "type": "project",
+    "description": "A Wispr application skeleton: one feature folder, one map, no magic at boot.",
+    "license": "MIT",
+    "keywords": [
+        "wispr",
+        "skeleton"
+    ],
+    "require": {
+        "php": "^8.6",
+        "wispr/core": "^0.1",
+        "latte/latte": "^3.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php bin/wispr map",
+            "@php -r \"echo PHP_EOL . 'Wispr is ready. Run: php bin/wispr serve' . PHP_EOL;\""
+        ]
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
